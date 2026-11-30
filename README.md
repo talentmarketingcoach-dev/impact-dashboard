@@ -2,7 +2,9 @@
 
 Turn your Talent Marketing Impact Scorecard™ into a leadership dashboard in seconds, and make it your own with your AI assistant. Your data never leaves your computer.
 
-Built by [Talent Marketing Coach](https://talentmarketingcoach.com) for the **Prove Real ROI with Employer Branding & Talent Marketing** masterclass.
+**Use it online: [talentmarketingcoach-dev.github.io/impact-dashboard](https://talentmarketingcoach-dev.github.io/impact-dashboard/)**
+
+Built by [Talent Marketing Coach](https://www.talentmarketingcoach.com) for the [Prove Real ROI with Employer Branding & Talent Marketing](https://www.talentmarketingcoach.com/courses/roi) masterclass. No scorecard yet? [Get the free Talent Marketing Impact Scorecard™](https://learn.talentmarketingcoach.com/courses/TM-impact-scorecard).
 
 ## What it does
 
@@ -17,7 +19,7 @@ Built by [Talent Marketing Coach](https://talentmarketingcoach.com) for the **Pr
 
 ## Get started
 
-**Option 1: use it as it is.** Download this folder (green **Code** button → **Download ZIP**), unzip it, and double-click `index.html`. Click **Load your scorecard**.
+**Option 1: use it as it is.** Open it online at [talentmarketingcoach-dev.github.io/impact-dashboard](https://talentmarketingcoach-dev.github.io/impact-dashboard/). Or download this folder (green **Code** button → **Download ZIP**), unzip it, and double-click `index.html`. Then click **Load your scorecard**.
 
 **Option 2: make it your own with AI.** Open [`prompts/start-here.md`](prompts/start-here.md). It explains how to ask Claude, ChatGPT or Copilot to change the dashboard for you, without writing code.
 
