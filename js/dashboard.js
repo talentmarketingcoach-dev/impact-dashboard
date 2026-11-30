@@ -148,7 +148,22 @@
       const ok = hasData(p);
       return `<button type="button" data-p="${p}" aria-pressed="${p === period}" ${ok ? '' : 'disabled title="No numbers for this period yet"'}>${esc(label(p))}</button>`;
     }).join('');
-    $('#eyebrow').textContent = `${S.text.leadershipView} · ${label(period)}${isSample ? ' · ' + S.text.exampleTag : ''}`;
+    // The period is part of the heading, so it's in every screenshot, and a line says what you're looking at.
+    $('#eyebrow').textContent = `${S.text.leadershipView}${isSample ? ' · ' + S.text.exampleTag : ''}`;
+    $('#h1Period').textContent = ` · ${label(period)}`;
+    const T = S.text, filled = QUARTERS.filter(hasData);
+    let note;
+    if (period === 'FY') {
+      note = filled.length === 4 || !filled.length
+        ? (T.showingYear || 'Showing the full year.')
+        : fill(T.showingYearSoFar || 'Showing the full year so far: {quarters} against the full-year target.',
+               { quarters: filled.length > 1 ? `${filled[0]}–${filled[filled.length - 1]}` : filled[0] });
+    } else {
+      note = period === defaultPeriod()
+        ? fill(T.showingLatest || 'Showing {period}, the latest quarter with numbers.', { period })
+        : fill(T.showing || 'Showing {period}.', { period });
+    }
+    $('#periodNote').textContent = note;
   }
   function renderSource() {
     $('#source').innerHTML = isSample

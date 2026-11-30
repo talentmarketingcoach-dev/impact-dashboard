@@ -40,6 +40,11 @@ window.DASHBOARD_SETTINGS = {
     exampleTag: 'Example data',
     exampleCopied: 'EXAMPLE NUMBERS, NOT REAL RESULTS',
     leadershipView: 'Leadership view',
+    // The line under the period buttons. {period} and {quarters} are filled in by the dashboard.
+    showingLatest: 'Showing {period}, the latest quarter with numbers.',
+    showing: 'Showing {period}.',
+    showingYear: 'Showing the full year.',
+    showingYearSoFar: 'Showing the full year so far: {quarters} against the full-year target.',
     fullYear: 'Full year'
   },
 

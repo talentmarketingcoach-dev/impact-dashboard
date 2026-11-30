@@ -58,6 +58,10 @@ button,input,select,textarea{font:inherit}
 .eyebrow{margin:0 0 4px;font:700 12px/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;opacity:.85}
 h1{margin:0;font:700 clamp(22px,3.2vw,32px)/1.12 var(--display);letter-spacing:-.01em;overflow-wrap:anywhere}
 .sub{margin:4px 0 0;font-size:14px;opacity:.85}
+.h1-period{font-weight:400;opacity:.9}
+.period-box{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:0}
+.period-note{margin:0;font-size:13px;font-weight:600;text-align:right}
+@media (max-width:760px){.period-box{align-items:flex-start}.period-note{text-align:left}}
 .q-switch{display:flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--brand-ink) 13%,transparent)}
 .q-switch button{border:0;border-radius:999px;padding:8px 15px;background:transparent;color:inherit;font:700 14px var(--display);cursor:pointer}
 .q-switch button[aria-pressed="true"]{background:var(--brand-ink);color:var(--brand)}
