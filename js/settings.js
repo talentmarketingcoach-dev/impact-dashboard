@@ -15,6 +15,8 @@ window.DASHBOARD_SETTINGS = {
     companyName: '',             // e.g. 'Lumora Tech'. Empty shows "Your company".
     brandColor: '#6CB1A3',       // the header band
     accentColor: '#2BFF9E',      // buttons and the selected period
+    backgroundColor: '',         // the page behind the cards, e.g. '#F2F2F2'. Empty = the standard light green-grey
+                                 // (dark when the computer is in dark mode). Text switches to dark or light to stay readable.
     logo: '',                    // an image in the img folder, e.g. 'img/my-logo.png'. Empty shows "Add your logo".
     currency: 'USD',             // USD, EUR, GBP, CHF, SEK, DKK, NOK or PLN
     headingFont: 'Arial',        // names and numbers: company name, stage names, metric values. Bold.

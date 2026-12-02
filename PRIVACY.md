@@ -13,7 +13,7 @@ Nothing is uploaded. There's no server, no account, no database, no cookies, no 
 
 ## What the page remembers
 
-Only your **Make it yours** choices: company name, logo, brand colors, stage colors and currency. They're saved in your browser on your computer (in "local storage"), so the page looks right next time. Use **Reset everything** in Make it yours to remove them, or clear your browser data.
+Only your **Make it yours** choices: company name, logo, brand colors, background color, stage colors and currency. They're saved in your browser on your computer (in "local storage"), so the page looks right next time. Use **Reset everything** in Make it yours to remove them, or clear your browser data.
 
 Your Excel numbers are never saved.
 

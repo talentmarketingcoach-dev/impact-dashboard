@@ -15,7 +15,7 @@ Built by [Talent Marketing Coach](https://www.talentmarketingcoach.com) for the 
 - Drafts three lines for leadership (what changed, why, what we'll do) that you edit and copy.
 - Flags numbers to check before you share, like a metric that halved since last quarter.
 - Gives you two AI prompts with your numbers already filled in: a skeptical CFO review and a funnel diagnosis.
-- "Make it yours": your company name, logo, brand colors, stage colors, currency, and the font for names and numbers.
+- "Make it yours": your company name, logo, brand colors, background color, stage colors, currency, and the font for names and numbers.
 
 ## Get started
 

@@ -16,7 +16,8 @@
   const STORE_KEY = 'impact-dashboard-settings';
   const DEFAULTS = {
     company: S.brand.companyName || '', logo: S.brand.logo || '',
-    brand: S.brand.brandColor, accent: S.brand.accentColor, currency: S.brand.currency || 'USD', stageColors: null,
+    brand: S.brand.brandColor, accent: S.brand.accentColor, background: S.brand.backgroundColor || '',
+    currency: S.brand.currency || 'USD', stageColors: null,
     headingFont: S.brand.headingFont || 'Arial'
   };
   const safeFont = f => (typeof f === 'string' && /^[A-Za-z0-9 -]{1,40}$/.test(f)) ? f : 'Arial';
@@ -125,6 +126,7 @@
     const accent = isHex(prefs.accent) ? prefs.accent : DEFAULTS.accent;
     root.setProperty('--brand', brand); root.setProperty('--brand-ink', inkFor(brand));
     root.setProperty('--accent', accent); root.setProperty('--accent-ink', inkFor(accent));
+    applyBackground();
     root.setProperty('--display', `"${safeFont(prefs.headingFont)}", Arial, Helvetica, sans-serif`);
     if (S.brand.font && /^[\w\s'",-]+$/.test(S.brand.font)) {
       root.setProperty('--body', `${S.brand.font}, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`);
@@ -133,6 +135,24 @@
     if (prefs.logo) { logo.src = prefs.logo; logo.alt = (prefs.company || 'Company') + ' logo'; logo.hidden = false; $('#logoPh').hidden = true; }
     else { logo.hidden = true; logo.removeAttribute('src'); $('#logoPh').hidden = false; }
     $('#company').textContent = prefs.company || (isSample ? S.text.exampleCompany : 'Your company');
+  }
+  // The page background. A dark color switches the page to its dark look (light text), a light color to its
+  // light look, so text stays readable. Muted text on the background turns full strength if it would be too faint.
+  function applyBackground() {
+    const html = document.documentElement, root = html.style;
+    const bg = isHex(prefs.background) ? prefs.background.toUpperCase() : '';
+    if (!bg) { delete html.dataset.theme; root.removeProperty('--bg'); root.removeProperty('--page-muted'); return; }
+    html.dataset.theme = inkFor(bg) === '#FFFFFF' ? 'dark' : 'light';
+    root.setProperty('--bg', bg);
+    const css = getComputedStyle(html);
+    const fg = css.getPropertyValue('--fg').trim(), muted = css.getPropertyValue('--muted').trim();
+    root.setProperty('--page-muted', isHex(muted) && contrast(bg, muted) >= 4.5 ? muted : fg);
+  }
+  function currentBg() { const v = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); return isHex(v) ? v.toUpperCase() : '#F3F8F5'; }
+  function syncBgFields() {
+    $('#fBg').value = currentBg().toLowerCase();
+    $('#fBgHex').value = isHex(prefs.background) ? prefs.background.toUpperCase() : '';
+    $('#fBgHex').placeholder = currentBg();
   }
   function renderTexts() {
     document.title = S.text.pageTitle;
@@ -335,6 +355,7 @@
     $('#fCompany').value = prefs.company;
     $('#fBrand').value = prefs.brand.toLowerCase(); $('#fBrandHex').value = prefs.brand.toUpperCase();
     $('#fAccent').value = prefs.accent.toLowerCase(); $('#fAccentHex').value = prefs.accent.toUpperCase();
+    syncBgFields();
     $('#fCurrency').value = prefs.currency;
     const sel = $('#fFont'), list = (S.fontChoices || ['Arial']).map(safeFont);
     if (!list.includes(safeFont(prefs.headingFont))) list.unshift(safeFont(prefs.headingFont));
@@ -353,7 +374,7 @@
     const code = err && err.message, tab = esc(S.source.dataTab);
     if (code === 'no-tab') return `<strong>This file has no “${tab}” tab.</strong> The dashboard reads that tab, so use the course version of the Talent Marketing Impact Scorecard™, or check that the tab wasn't renamed.${err.names && err.names.length ? ` Tabs in this file: ${esc(err.names.join(', '))}.` : ''}`;
     if (code === 'no-metrics') return `<strong>No metrics found on the “${tab}” tab.</strong> Each section needs a header row that starts with “Metric name”.`;
-    return '<strong>This file couldn\'t be read as an Excel file.</strong> Save it as .xlsx in Excel (File → Save As → Excel Workbook) and try again. If the file has a password, remove it first.';
+    return '<strong>This file couldn\'t be read as an Excel file.</strong> In Excel, use File → Save As and pick the .xlsx format, then try again. If the file has a password, remove it first.';
   }
 
   /* ---------- loading files ---------- */
@@ -425,6 +446,16 @@
       if (isHex(v)) { prefs[key] = v.toUpperCase(); $(pick).value = v.toLowerCase(); savePrefs(); applyBrand(); }
     });
   });
+  $('#fBg').addEventListener('input', e => { prefs.background = e.target.value.toUpperCase(); $('#fBgHex').value = prefs.background; savePrefs(); applyBackground(); });
+  $('#fBgHex').addEventListener('input', e => {
+    let v = e.target.value.trim(); if (v && v[0] !== '#') v = '#' + v;
+    if (!v) { prefs.background = ''; savePrefs(); applyBackground(); $('#fBg').value = currentBg().toLowerCase(); }
+    else if (isHex(v)) { prefs.background = v.toUpperCase(); $('#fBg').value = v.toLowerCase(); savePrefs(); applyBackground(); }
+  });
+  // Printing: paper is white, so print in the light look whatever the background color is.
+  window.addEventListener('beforeprint', () => { const h = document.documentElement; delete h.dataset.theme; h.style.removeProperty('--bg'); h.style.removeProperty('--page-muted'); });
+  window.addEventListener('afterprint', applyBackground);
+  $('#bgReset').addEventListener('click', () => { prefs.background = DEFAULTS.background; savePrefs(); applyBackground(); syncBgFields(); announce('Background reset.'); });
   $('#swatches').addEventListener('input', e => {
     const i = e.target.dataset && e.target.dataset.i;
     if (i == null) return;

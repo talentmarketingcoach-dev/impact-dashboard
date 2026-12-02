@@ -40,7 +40,8 @@ Scripts load in this order (classic scripts, not modules, so the page also works
 
 ## Design rules (from the course)
 
-- On the data, color means two things only: a **stage** (stage colors) or a **status** (green, amber, red). Brand colors dress the header and buttons, never the data.
+- On the data, color means two things only: a **stage** (stage colors) or a **status** (green, amber, red). Brand colors dress the header, the buttons and the page background, never the data.
+- The page background (`settings.brand.backgroundColor`) can be any color: the page switches to its dark look on a dark color and its light look on a light one, so text stays readable. Cards keep their own color.
 - Metrics where lower is better (cost per hire, attrition) show reversed colors: over target is red.
 - Two lenses on one page: the % under a number is progress toward **their own target**; the RAG status is how they compare with **what good looks like** (the benchmark). They can disagree. Keep the legend line.
 - One period at a time (Q1–Q4 or full year). A line chart only makes sense with four or more periods.
@@ -64,7 +65,7 @@ The result is a "model" object (see the comment at the top of `js/scorecard.js`)
 
 | Wish | Where |
 |---|---|
-| Company name, colors, logo, currency | `settings.brand` (logo file goes in `img/`) |
+| Company name, colors (header band, buttons, page background), logo, currency | `settings.brand` (logo file goes in `img/`) |
 | Fonts | `settings.brand.headingFont` (names and numbers, bold, default Arial), `settings.brand.font` (other text), `settings.fontChoices` (the list in "Make it yours"). Only fonts installed on the computer, or a font file in a `fonts/` folder (see below) |
 | Words on the page, the legend line | `settings.text` |
 | The links in the footer | `settings.footerLinks` (https only; they open in a new tab on a click, which the safety lock allows). Keep the credit line in `index.html` |
